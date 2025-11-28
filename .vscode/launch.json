@@ -1,0 +1,11 @@
+{
+    "configurations": [
+        {
+            "name": "Memory Game (Dev)",
+            "type": "dart",
+            "request": "launch",
+            "flutterMode": "debug",
+            "program": "lib/main.dart"
+        }
+    ]
+}
