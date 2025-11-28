@@ -1,6 +1,6 @@
 import 'package:memory_game/core/constants/values.dart';
 import 'package:memory_game/shared/utils/functions.dart';
-import 'config.dart';
+import '../constants/enums.dart';
 
 
 class CardModel {
@@ -30,19 +30,4 @@ class CardModel {
     }
     return deck;
   }
-}
-
-
-class PlayerModel {
-  int score;
-
-  PlayerModel({
-    this.score = 0,
-  });
-}
-
-
-enum PlayerType {
-  blue,
-  red,
 }

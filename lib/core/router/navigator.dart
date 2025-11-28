@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:memory_game/features/lobby/screen.dart';
-import 'package:memory_game/features/match/logic/config.dart';
+import 'package:memory_game/features/match/constants/enums.dart';
 import 'package:memory_game/features/match/screen.dart';
 import 'route_paths.dart';
 

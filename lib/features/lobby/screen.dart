@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-
 import 'package:memory_game/core/core.dart';
 import 'package:memory_game/shared/uikit/uikit.dart';
-import 'package:memory_game/features/match/logic/config.dart';
 import 'package:memory_game/shared/utils/extensions.dart';
+import 'package:memory_game/features/match/constants/enums.dart';
 
 
 class LobbyScreen extends StatelessWidget {

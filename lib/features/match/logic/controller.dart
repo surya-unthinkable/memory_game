@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'config.dart';
-import 'models.dart';
+import '../models/models.dart';
+import '../constants/enums.dart';
 
 
 class MatchController extends ChangeNotifier {

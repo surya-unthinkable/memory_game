@@ -4,6 +4,9 @@ import 'package:memory_game/core/constants/fonts.dart';
 import 'package:memory_game/features/match/logic/logic.dart';
 import 'package:memory_game/shared/shared.dart';
 
+import '../models/models.dart';
+import '../constants/constants.dart';
+
 
 class BoardWidget extends StatelessWidget {
   final MatchController controller;
