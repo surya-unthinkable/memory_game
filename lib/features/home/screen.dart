@@ -5,8 +5,8 @@ import 'package:memory_game/shared/utils/extensions.dart';
 import 'package:memory_game/features/match/constants/enums.dart';
 
 
-class LobbyScreen extends StatelessWidget {
-  const LobbyScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,9 @@ class LobbyScreen extends StatelessWidget {
                         ],
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: MatchMode.easy),
+                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: {
+                          "mode": MatchMode.easy,
+                        }),
                       ),
                       AppButton(
                         text: AppString.normal,
@@ -91,7 +93,9 @@ class LobbyScreen extends StatelessWidget {
                         ],
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: MatchMode.normal),
+                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: {
+                          "mode": MatchMode.normal,
+                        }),
                       ),
                       AppButton(
                         text: AppString.hard,
@@ -111,7 +115,9 @@ class LobbyScreen extends StatelessWidget {
                         ],
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: MatchMode.hard),
+                        onTap: () => AppNavigator.router.go(RoutePaths.match, extra: {
+                          "mode": MatchMode.hard,
+                        }),
                       ),
                     ],
                   ),

@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:memory_game/features/lobby/screen.dart';
-import 'package:memory_game/features/match/constants/enums.dart';
+import 'package:memory_game/features/home/screen.dart';
 import 'package:memory_game/features/match/screen.dart';
+import 'package:memory_game/features/match/constants/enums.dart';
 import 'route_paths.dart';
 
 
@@ -25,10 +24,10 @@ class AppNavigator {
     final routes = <RouteBase>[
       GoRoute(
         parentNavigatorKey: parentNavigatorKey,
-        path: RoutePaths.lobby,
-        name: RoutePaths.lobby,
+        path: RoutePaths.home,
+        name: RoutePaths.home,
         pageBuilder: (context, state) {
-          return MaterialPage(child: const LobbyScreen());
+          return MaterialPage(child: const HomeScreen());
         },
       ),
       GoRoute(
@@ -36,15 +35,17 @@ class AppNavigator {
         path: RoutePaths.match,
         name: RoutePaths.match,
         pageBuilder: (context, state) {
-          final mode = state.extra is MatchMode ? state.extra as MatchMode : MatchMode.normal;
-          return MaterialPage(child: MatchScreen(mode: mode));
+          final extra = state.extra == null ? {} : state.extra as Map<String, dynamic>;
+          final mode = extra['mode'] == null ? MatchMode.normal : extra['mode'] as MatchMode;
+          final turn = extra['turn'] == null ? PlayerType.blue : extra['turn'] as PlayerType;
+          return MaterialPage(child: MatchScreen(mode: mode, turn: turn));
         },
       ),
     ];
 
     router = GoRouter(
       navigatorKey: parentNavigatorKey,
-      initialLocation: RoutePaths.lobby,
+      initialLocation: RoutePaths.home,
       routes: routes,
     );
   }

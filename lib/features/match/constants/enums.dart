@@ -9,7 +9,6 @@ enum MatchMode {
   const MatchMode(this.count);
 }
 
-
 enum PlayerType {
   blue,
   red,

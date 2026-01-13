@@ -1,4 +1,4 @@
 abstract class RoutePaths {
-  static const lobby = "/lobby";
+  static const home = "/home";
   static const match = "/match";
 }
