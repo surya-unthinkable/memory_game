@@ -162,9 +162,9 @@ class _MatchScreenState extends State<MatchScreen> {
                 child: Center(
                   child: Text(
                     (switch (state.winner) {
-                      PlayerType.blue => AppString.gameoverBlueWon,
-                      PlayerType.red => AppString.gameoverRedWon,
-                      _ => AppString.gameoverDraw,
+                      PlayerType.blue => AppString.blueWon,
+                      PlayerType.red => AppString.redWon,
+                      _ => AppString.draw,
                     }),
                     style: TextStyle(
                       fontFamily: Fonts.bangers,

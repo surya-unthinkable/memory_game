@@ -94,7 +94,7 @@ class GameState {
       visible: visible ?? this.visible,
       turn: turn ?? this.turn,
       gameover: gameover ?? this.gameover,
-      winner: winner,
+      winner: winner ?? this.winner,
       allowUserInput: allowUserInput ?? this.allowUserInput,
     );
   }

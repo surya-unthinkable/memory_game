@@ -38,10 +38,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
           state.cards[state.positions[visible[0]]].isMatched = true;
           state.turnOf.score += 1;
 
-          final (winner, gameover) = _isGameOver();
-          if (gameover) {
+          final matchedCards = state.cards.where((e) => e.isMatched);
+          if (matchedCards.length == state.cards.length) {
+            final winner = state.bluePlayer.score > state.redPlayer.score
+              ? PlayerType.blue
+              : state.redPlayer.score > state.bluePlayer.score
+                ? PlayerType.red
+                : null;
             await Future.delayed(const Duration(milliseconds: 500));
-            emit(state.setGameOver(winner: winner));
+            add(GameOverEvent(winner));
           } else {
             emit(state.setVisible(visible: null));
           }
@@ -56,33 +61,15 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
   FutureOr<void> _switchTurn(SwitchTurnEvent event, Emitter<GameState> emit) async {
     emit(state.disableUserInput());
-    final (winner, finished) = _isGameOver();
-    if (finished) {
-      add(GameOverEvent(winner));
-    } else {
-      await Future.delayed(const Duration(milliseconds: 800));
-      emit(state.switchTurn(turn: (switch (state.turn) {
-        PlayerType.blue => PlayerType.red,
-        PlayerType.red => PlayerType.blue,
-      })));
-    }
+    await Future.delayed(const Duration(milliseconds: 800));
+    emit(state.switchTurn(turn: (switch (state.turn) {
+      PlayerType.blue => PlayerType.red,
+      PlayerType.red => PlayerType.blue,
+    })));
     emit(state.enableUserInput());
   }
 
   FutureOr<void> _matchEnd(GameOverEvent event, Emitter<GameState> emit) {
     emit(state.setGameOver(winner: event.winner));
-  }
-
-  (PlayerType?, bool) _isGameOver() {
-    final matchedCardsCount = state.cards.where((e) => e.isMatched).length;
-    if (matchedCardsCount == state.cards.length) {
-      final winner = state.bluePlayer.score > state.redPlayer.score
-        ? PlayerType.blue
-        : state.redPlayer.score > state.bluePlayer.score
-          ? PlayerType.red
-          : null;
-      return (winner, true);
-    }
-    return (null, false);
   }
 }

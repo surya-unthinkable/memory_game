@@ -5,7 +5,8 @@ class AppString {
   static const normal = "Normal";
   static const hard = "Hard";
   static const exit = "Exit";
-  static const gameoverBlueWon = "Blue Won!";
-  static const gameoverRedWon = "Red Won!";
-  static const gameoverDraw = "Draw!";
+  static const blueWon = "Blue Won!";
+  static const redWon = "Red Won!";
+  static const draw = "Draw!";
+  static const friend = "Friend";
 }
