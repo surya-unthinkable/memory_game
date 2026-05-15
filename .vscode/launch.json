@@ -1,7 +1,7 @@
 {
     "configurations": [
         {
-            "name": "Memory Game (Dev)",
+            "name": "Devlopment",
             "type": "dart",
             "request": "launch",
             "flutterMode": "debug",

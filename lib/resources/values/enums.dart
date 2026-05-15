@@ -9,15 +9,13 @@ enum ConnState {
   failed,
 }
 
-
-/// [ActionState] refers to the state of performed action
+/// [ActionState] explains the status of some action
 enum ActionState {
   notRunning,
   inProgress,
   completed,
   failed,
 }
-
 
 /// [MatchMode] states the difficulty level of the match
 enum MatchMode {

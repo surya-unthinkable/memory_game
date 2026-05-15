@@ -1,14 +1,26 @@
 
 
 abstract class AppConstants {
-  /// Broadcast address for host discovery
-  static const broadcastIP = "255.255.255.255";
+  /// Special multicast address for host discovery via udp multicast
+  static const udpMulticastAddress = "224.0.0.1";
+  static const udpMulticastPort = 60006;
+  static const udpPort = 60007;
+  static const tcpPort = 60009;
 
-  /// Game specific port number for private and public networks
-  static const port = 60006;
+  // Lobby host discovery
+  static const discoverySecs = 30;
+  static const discoveryWaitSecs = 5;
+  static const discoverCount = discoverySecs / discoveryWaitSecs;
 
-  /// Duration for which lobby discovery will be active
-  static const discoverySecs = 60;
+  // Request wait
+  static const maxResponseDelaySecs = 8;
+
+  // Root
+  static const splashMillis = 1500;
+
+  // Onboarding
+  static const nameMinLength = 3;
+  static const nameMaxLength = 8;
 
   // Maximum card rotation
   static const cardMaxRotation = 5;

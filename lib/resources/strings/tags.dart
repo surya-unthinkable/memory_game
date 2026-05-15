@@ -1,10 +1,14 @@
 
-/// Use [LogTags] for providine names to log messages
+/// Use [LogTags] for providine tga name to log message
 abstract class LogTags {
   static const main = "MAIN";
-  static const gameServer = "GAME_SERVER";
-  static const tcpClient = "TCP_CLIENT";
-  static const tcpServer = "TCP_SERVER";
-  static const udp = "UDP";
   static const registery = "REGISTERY";
+  static const lobbyServer = "LOBBY_SERVER";
+  static const lobbyClient = "LOBBY_CLIENT";
+  static const searchLobbyClient = "SEARCH_LOBBY_CLIENT";
+  static const gameServer = "GAME_SERVER";
+  static const gameClient = "GAME_CLIENT";
+  static const hostClient = "HOST_CLIENT";
+  static const peerClient = "PEER_CLIENT";
+  static const navigation = "NAVIGATION";
 }

@@ -12,3 +12,10 @@ double randomRotation(int maxAngle, [int? seed]) {
   final angleDeg = random.nextDouble() * (2 * delta) - delta;
   return angleDeg * math.pi / 180.0;
 }
+
+Iterable<int> countSequence([int start = 0, int step = 1]) sync* {
+  while (true) {
+    yield start;
+    start += step;
+  }
+}
